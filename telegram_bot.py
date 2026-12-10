@@ -422,7 +422,18 @@ def start(server_module):
             return False
     except Exception:
         return False
+    name = ""
+    try:
+        me = call("getMe") or {}
+        name = " @" + me["username"] if me.get("username") else ""
+    except RuntimeError as e:
+        if " 401 " in str(e) or " 404 " in str(e):
+            print("Telegram-бот НЕ запущено: токен бота невірний. Перевірте telegram_token "
+                  "у config.json (скопіюйте його з @BotFather ще раз).", flush=True)
+            return False
+    except Exception:
+        pass  # немає інтернету — бот сам підключиться, коли зв'язок з'явиться
     threading.Thread(target=poll_loop, daemon=True).start()
     threading.Thread(target=daily_loop, daemon=True).start()
-    print("Telegram-бот запущено.", flush=True)
+    print("Telegram-бот запущено%s." % name, flush=True)
     return True

@@ -409,7 +409,10 @@ def run_collect():
                 telegram_bot.check_alerts()
         except BaseException as e:  # SystemExit з load_config теж ловимо
             collect_state["last_error"] = str(e)
-            traceback.print_exc()
+            if isinstance(e, (collector.ApiError, SystemExit)):
+                print("Збір даних не вдався: %s" % e, flush=True)
+            else:
+                traceback.print_exc()
         finally:
             collect_state.update(running=False,
                                  last_finished=dt.datetime.now(dt.timezone.utc).isoformat())
@@ -455,7 +458,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def log_message(self, fmt, *args):
-        if "/api/" in (args[0] if args else ""):
+        if "/api/" in (str(args[0]) if args else ""):
             return
         super().log_message(fmt, *args)
 
@@ -500,12 +503,18 @@ def main():
     if DEMO and not os.path.exists(db.DEMO_DB):
         import demo
         demo.build()
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    except OSError as e:
+        if e.errno == 48:  # порт зайнятий
+            sys.exit("VISION уже запущений (порт %d зайнятий). Відкрийте http://localhost:%d "
+                     "або спершу зупиніть його: kill $(lsof -t -iTCP:%d -sTCP:LISTEN)" % (PORT, PORT, PORT))
+        raise
     if not DEMO:
         global bot_enabled
         import telegram_bot
         bot_enabled = telegram_bot.start(sys.modules[__name__])
         threading.Thread(target=scheduler, daemon=True).start()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print("Дашборд%s: http://localhost:%d  (Ctrl+C — зупинити)" % (
         " (демо)" if DEMO else "", PORT), flush=True)
     try:
