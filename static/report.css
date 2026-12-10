@@ -1,0 +1,37 @@
+.brand-link { color: inherit; text-decoration: none; }
+.select {
+  background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 14px; font: inherit; cursor: pointer;
+}
+.report-top { display: grid; grid-template-columns: 340px 1fr; gap: 20px; margin-bottom: 16px; align-items: start; }
+@media (max-width: 900px) { .report-top { grid-template-columns: 1fr; } .story-wrap { justify-self: center; } }
+.report-main .kpis { margin-bottom: 16px; }
+
+/* Картка для сторіс: 360×640 на екрані, 1080×1920 під час експорту */
+.story {
+  width: 340px; aspect-ratio: 9 / 16; background: #000; color: #fff; border: 1px solid var(--line);
+  border-radius: 18px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;
+  position: relative; overflow: hidden; font-family: "Inter", sans-serif;
+}
+.story .s-brand { font-weight: 700; letter-spacing: .32em; font-size: 13px; }
+.story .s-brand i { display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; vertical-align: super; margin-left: 1px; }
+.story .s-user { color: var(--muted); font-size: 12px; margin-top: -8px; }
+.story .s-title { font-size: 30px; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin-top: 10px; }
+.story .s-title span { color: var(--accent); }
+.story .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin-top: 6px; }
+.story .s-v { font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.story .s-v.acc { color: var(--accent); }
+.story .s-l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+.story .s-top { border: 1px solid #222; border-radius: 12px; padding: 12px; margin-top: auto; }
+.story .s-top .s-l { margin: 0 0 6px; }
+.story .s-top .cap { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.story .s-top .num { color: var(--accent); font-weight: 600; font-size: 13px; margin-top: 6px; }
+.story .s-foot { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  body { background: #000; }
+  .card, .kpi { break-inside: avoid; }
+  .report-top { grid-template-columns: 300px 1fr; }
+}

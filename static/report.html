@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISION · Підсумки місяця</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="report.css?v=3">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a href="/" class="brand-link">VISION</a></div>
+  <div>
+    <div class="username" id="title">Підсумки місяця</div>
+    <div class="muted small" id="subtitle"></div>
+  </div>
+  <div class="controls no-print">
+    <select id="month" class="select"></select>
+    <button class="btn ghost" id="png">Картинка для сторіс</button>
+    <button class="btn ghost" id="pdf">Зберегти PDF</button>
+    <a class="btn ghost" href="/">← Дашборд</a>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="report-top">
+    <div class="story-wrap">
+      <div class="story" id="story"></div>
+      <p class="muted small no-print">Формат 9:16 — кнопка «Картинка для сторіс» збереже її в PNG 1080×1920.</p>
+    </div>
+    <div class="report-main">
+      <section class="kpis" id="kpis"></section>
+      <section class="card tips" id="tipsCard" hidden>
+        <h2>Коротко</h2>
+        <ul id="tips"></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>Охоплення та перегляди по днях</h2><div class="chart"><canvas id="chReach"></canvas></div></div>
+    <div class="card"><h2>Підписки та відписки по днях</h2><div class="chart"><canvas id="chFollows"></canvas></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>Топ-5 публікацій місяця</h2><div class="table-wrap"><table id="top" class="posts compact"></table></div></div>
+    <div class="card">
+      <h2>Формати</h2><div class="table-wrap"><table id="formats"></table></div>
+      <h2 style="margin-top:24px">Утримання в Reels</h2><div class="mini-kpis" id="retKpis"></div>
+    </div>
+  </section>
+
+  <footer class="muted small" id="footer"></footer>
+</main>
+<script src="report.js?v=3"></script>
+</body>
+</html>

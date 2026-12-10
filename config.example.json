@@ -1,0 +1,10 @@
+{
+  "owner_name": "ВАШЕ_ІМ'Я",
+  "access_token": "ВСТАВТЕ_СЮДИ_ТОКЕН",
+  "ig_user_id": "",
+  "api_version": "v23.0",
+  "max_media": 300,
+  "collect_every_hours": 6,
+  "telegram_token": "",
+  "telegram_daily_hour": 9
+}

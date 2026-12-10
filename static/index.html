@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <div class="brand">VISION</div>
+    <div class="controls">
+      <div class="seg" id="period">
+        <button data-days="7">7 дн</button>
+        <button data-days="30" class="active">30 дн</button>
+        <button data-days="90">90 дн</button>
+        <button data-days="365">Рік</button>
+      </div>
+      <a class="btn ghost" href="report.html">Підсумки місяця</a>
+      <button class="btn" id="refresh">Оновити дані</button>
+    </div>
+  </div>
+  <h1 class="greeting" id="greeting"></h1>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-avatar" id="avatar"></div>
+    <div class="hero-body">
+      <div class="hero-name" id="heroName">—</div>
+      <a class="hero-username" id="username" target="_blank" rel="noopener"></a>
+      <div class="hero-bio" id="heroBio"></div>
+      <a class="hero-link" id="heroLink" target="_blank" rel="noopener" hidden></a>
+    </div>
+    <div class="hero-stats" id="profileMeta"></div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card tips" id="tipsCard" hidden>
+    <h2>Висновки</h2>
+    <ul id="tips"></ul>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>Підписники</h2><div class="chart"><canvas id="chFollowers"></canvas></div></div>
+    <div class="card"><h2>Підписки та відписки по днях</h2><div class="chart"><canvas id="chNew"></canvas></div></div>
+    <div class="card"><h2>Охоплення та перегляди по днях</h2><div class="chart"><canvas id="chReach"></canvas></div></div>
+    <div class="card"><h2>Взаємодії по днях</h2><div class="chart"><canvas id="chInter"></canvas></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Формати</h2>
+      <div class="table-wrap"><table id="formats"></table></div>
+    </div>
+    <div class="card">
+      <h2>Коли публікувати <span class="muted small" id="heatNote"></span></h2>
+      <div id="heatmap" class="heatmap"></div>
+      <p class="muted small">Середнє охоплення постів за днем тижня та часом публікації, за останні 180 днів.</p>
+    </div>
+  </section>
+
+  <section class="card" id="followsCard" hidden>
+    <h2>Дні з найбільшою кількістю відписок</h2>
+    <p class="muted small">Публікації цього та попереднього дня — подивіться, чи немає закономірності.</p>
+    <div id="unfollowDays" class="list"></div>
+  </section>
+
+  <section class="card" id="retentionCard" hidden>
+    <h2>Утримання в Reels</h2>
+    <div class="mini-kpis" id="retKpis"></div>
+    <div class="grid2 inner">
+      <div>
+        <div class="muted small label-sm">Середнє охоплення залежно від часу перегляду</div>
+        <div class="chart"><canvas id="chRetention"></canvas></div>
+      </div>
+      <div>
+        <div class="muted small label-sm">Найдовше дивляться</div>
+        <div class="table-wrap"><table id="retTable" class="posts compact"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row-between">
+      <h2>Публікації за період</h2>
+      <div class="seg small" id="postFilter"></div>
+    </div>
+    <div class="table-wrap"><table id="posts" class="posts"></table></div>
+  </section>
+
+  <section class="card" id="storiesCard" hidden>
+    <h2>Сторіс</h2>
+    <div class="table-wrap"><table id="stories" class="posts"></table></div>
+  </section>
+
+  <section class="grid3" id="demoSection">
+    <div class="card"><h2>Країни</h2><div id="demCountry" class="bars"></div></div>
+    <div class="card"><h2>Міста</h2><div id="demCity" class="bars"></div></div>
+    <div class="card"><h2>Вік і стать</h2><div id="demAge" class="bars"></div><div id="demGender"></div></div>
+  </section>
+
+  <footer class="muted small" id="footer"></footer>
+</main>
+<script src="app.js?v=4"></script>
+</body>
+</html>
